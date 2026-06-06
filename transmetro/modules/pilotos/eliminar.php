@@ -1,0 +1,7 @@
+<?php
+session_start(); require_once '../../config/conexion.php'; verificarSesion();
+if($_SERVER['REQUEST_METHOD']!=='POST') redirigir('index.php','error','No permitido.');
+$id=(int)($_POST['id']??0); if($id<=0) redirigir('index.php','error','ID no válido.');
+$conn=conectar(); $res=obtenerFila(ejecutarSP($conn,'sp_pilotos_eliminar',[$id])); sqlsrv_close($conn);
+if($res&&$res['resultado']>0) redirigir('index.php','success',$res['mensaje']);
+else redirigir('index.php','error',$res['mensaje']??'Error al eliminar.');
